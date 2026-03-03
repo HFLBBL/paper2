@@ -1,0 +1,35 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+# 定义颜色
+colors = [
+    [131/255, 26/255, 33/255],
+    [161/255, 61/255, 59/255],
+    [193/255, 109/255, 88/255],
+    [219/255, 162/255, 125/255],
+    [236/255, 208/255, 180/255],
+    [242/255, 235/255, 229/255],
+    [232/255, 237/255, 241/255],
+    [200/255, 214/255, 231/255],
+    [158/255, 188/255, 219/255],
+    [112/255, 145/255, 199/255],
+    [78/255, 112/255, 175/255],
+    [55/255, 80/255, 147/255]
+]
+
+# 创建颜色条
+fig, ax = plt.subplots(figsize=(6, 1))
+fig.subplots_adjust(bottom=0.5)
+
+cmap = plt.cm.colors.ListedColormap(colors)
+bounds = np.linspace(0, 1, len(colors) + 1)
+norm = plt.cm.colors.BoundaryNorm(bounds, cmap.N)
+
+cb = plt.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap),
+                  cax=ax, orientation='horizontal')
+cb.set_ticks(np.linspace(0, 1, len(colors)))
+cb.set_ticklabels(range(len(colors)))
+
+# 保存颜色条为图像
+plt.savefig('myco_1.png', dpi=300, bbox_inches='tight')
+plt.show()
